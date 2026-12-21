@@ -1,0 +1,220 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<main>
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <img
+      src="<%= businessInfo.heroBackdrop %>"
+      alt="Toko Rooter plumbing craftsperson servicing residential piping in Edmonton"
+      class="hero-banner-bg"
+      referrerpolicy="no-referrer"
+    >
+    <div class="hero-banner-scrim"></div>
+
+    <div class="relative z-10 max-w-[1140px] mx-auto px-4 sm:px-8 pt-12 pb-20 sm:pt-20 sm:pb-28 md:pt-24 md:pb-36 text-center">
+      <div class="max-w-3xl mx-auto space-y-4 sm:space-y-5">
+        <p class="eyebrow-label-white"><%= businessInfo.ownership %></p>
+        <h1 class="hero-h1">
+          About Toko Rooter
+        </h1>
+        <p class="hero-p">
+          Toko Rooter is locally Canadian owned and operated, serving <%= businessInfo.serviceAreaSummary %> 24/7 with honest quotes, dependable workmanship, and senior discounts.
+        </p>
+      </div>
+    </div>
+
+    <%- include('partials/wave-divider', { variant: 'hero' }) %>
+  </section>
+
+  <!-- Who We Are Split Section -->
+  <section class="py-12 sm:py-20 md:py-28 bg-white">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-5">
+          <div class="img-fallback-wrap rounded-lg shadow-md overflow-hidden h-[250px] sm:h-[420px]">
+            <img
+              src="/images/about-edmonton-plumber.jpg"
+              alt="Experienced residential plumber inspecting copper and PEX lines in an Edmonton home"
+              class="w-full h-full object-cover"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <p class="eyebrow-label">WHO WE ARE</p>
+          <h2 class="section-h2-lg">
+            Trusted Plumbing, Heating &amp; Drain Care in Edmonton
+          </h2>
+          <p class="card-para">
+            We are locally Canadian owned and operated—committed to serving our neighbours with honest quotes and no hidden surprises. Whether your home needs a leaking hot water tank removed and installed neatly, a backed-up sewer cleared with high-pressure and camera equipment, a bathroom vanity and toilet installed properly, or basement sump pump protection, we do the job carefully the first time.
+          </p>
+          <p class="card-para">
+            We proudly serve
+            <% serviceAreas.forEach(function(area, idx) { %><a href="/service-areas/<%= area.slug %>/" class="text-[#027EC8] font-bold hover:underline"><%= area.city %></a><%= idx < serviceAreas.length - 1 ? (idx === serviceAreas.length - 2 ? ', and ' : ', ') : '' %><% }); %>
+            24 Hours / 7 Days a Week—with Senior Discounts Available.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Stand For 3 Cards -->
+  <section class="py-12 sm:py-16 bg-[#F8F9FA]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+        <p class="eyebrow-label mb-3">WHAT WE STAND FOR</p>
+        <h2 class="section-h2-lg mb-3">
+          Dedicated to Protecting Your Home
+        </h2>
+        <p class="section-para">
+          Our core values guide every emergency dispatch, hot water tank installation, and drain inspection.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="triad-card">
+          <h3 class="section-heading mb-2.5">Respect First</h3>
+          <p class="card-para">
+            We treat every Edmonton home with care and courtesy—keeping work spaces protected and cleaning up thoroughly when the job is complete.
+          </p>
+        </div>
+
+        <div class="triad-card">
+          <h3 class="section-heading mb-2.5">Honest Quotes</h3>
+          <p class="card-para">
+            We provide clear upfront quotes with no hidden surprises. We value your trust over everything else and explain practical repair options clearly.
+          </p>
+        </div>
+
+        <div class="triad-card">
+          <h3 class="section-heading mb-2.5">Careful Workmanship</h3>
+          <p class="card-para">
+            We take pride in neat copper and PEX piping, tight dry seals, pressure-tested joints, and reliable fixtures built for Alberta winters.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ocean-Blue Why Choose Toko Rooter Band -->
+  <section class="ocean-band py-12 sm:py-16 md:py-22">
+    <img src="/images/water-heater.jpg" alt="" class="ocean-band-bg" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer">
+    <div class="relative z-10 max-w-[1140px] mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="eyebrow-label-white">WHY CHOOSE TOKO ROOTER</p>
+          <h2 class="section-h2-lg-white">
+            Edmonton Plumbers You Can Rely On Day or Night
+          </h2>
+          <p class="card-para-white">
+            When you call <%= businessInfo.phoneDisplay %>, you reach a responsive local team focused on fixing your plumbing issue safely, neatly, and at a fair price.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-x-8 gap-y-8">
+          <div class="flex items-start gap-4">
+            <i class="far fa-flag text-white text-2xl mt-1 shrink-0" aria-hidden="true"></i>
+            <div>
+              <h3 class="section-heading-white mb-1.5">Locally Canadian Owned &amp; Operated</h3>
+              <p class="card-para-white">
+                Committed to serving neighbours across Edmonton, St. Albert, Sherwood Park, Leduc, Spruce Grove, and Stony Plain.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <i class="fas fa-bolt text-white text-2xl mt-1 shrink-0" aria-hidden="true"></i>
+            <div>
+              <h3 class="section-heading-white mb-1.5">Fast, Reliable &amp; Professional</h3>
+              <p class="card-para-white">
+                30–60 minute dispatch target across Greater Edmonton with clean, respectful residential and commercial workmanship.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <i class="far fa-clock text-white text-2xl mt-1 shrink-0" aria-hidden="true"></i>
+            <div>
+              <h3 class="section-heading-white mb-1.5">24/7 Plumbing &amp; Sewer Drain Solutions</h3>
+              <p class="card-para-white">
+                Round-the-clock dispatch ready for burst pipes, sewer backups, toilet overflows, leaking tanks, and leaky basements.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <i class="fas fa-tags text-white text-2xl mt-1 shrink-0" aria-hidden="true"></i>
+            <div>
+              <h3 class="section-heading-white mb-1.5">Senior Discounts Available</h3>
+              <p class="card-para-white">
+                Clear explanations, transparent upfront rates, and senior discounts available on all our plumbing and drain services.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Work Photos -->
+  <section class="py-12 sm:py-16 md:py-20 bg-white">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+        <p class="eyebrow-label mb-3">OUR EQUIPMENT &amp; WORK</p>
+        <h2 class="section-h2-lg mb-3">
+          Recent Plumbing &amp; Drain Craftsmanship
+        </h2>
+        <p class="section-para">
+          A closer look at the hot water tanks, sewer inspection gear, drain rooters, and residential fixtures we service daily.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <figure class="bg-white border border-slate-200 rounded overflow-hidden shadow-sm">
+          <img src="/images/water-heater.jpg" alt="Residential hot water tank installation by Toko Rooter" class="w-full h-56 object-cover" loading="lazy" referrerpolicy="no-referrer">
+          <figcaption class="px-4 py-3 font-['Lato',sans-serif] text-sm font-semibold text-[#030c10]">Residential Hot Water Tank Installation</figcaption>
+        </figure>
+        <figure class="bg-white border border-slate-200 rounded overflow-hidden shadow-sm">
+          <img src="/images/pro1.jpg" alt="RIDGID SeeSnake drain inspection camera monitor" class="w-full h-56 object-cover" loading="lazy" referrerpolicy="no-referrer">
+          <figcaption class="px-4 py-3 font-['Lato',sans-serif] text-sm font-semibold text-[#030c10]">Video Drain &amp; Sewer Line Inspection</figcaption>
+        </figure>
+        <figure class="bg-white border border-slate-200 rounded overflow-hidden shadow-sm">
+          <img src="/images/service2.jpg" alt="High-pressure drain clearing and camera check" class="w-full h-56 object-cover" loading="lazy" referrerpolicy="no-referrer">
+          <figcaption class="px-4 py-3 font-['Lato',sans-serif] text-sm font-semibold text-[#030c10]">High-Pressure Drain &amp; Floor Drain Clearing</figcaption>
+        </figure>
+        <figure class="bg-white border border-slate-200 rounded overflow-hidden shadow-sm">
+          <img src="/images/project6.jpg" alt="Installed chrome kitchen faucet and basin" class="w-full h-56 object-cover" loading="lazy" referrerpolicy="no-referrer">
+          <figcaption class="px-4 py-3 font-['Lato',sans-serif] text-sm font-semibold text-[#030c10]">Kitchen Sink &amp; Faucet Installation</figcaption>
+        </figure>
+        <figure class="bg-white border border-slate-200 rounded overflow-hidden shadow-sm">
+          <img src="/images/bathroom-toilet.jpg" alt="Residential bathroom toilet and vanity plumbing" class="w-full h-56 object-cover" loading="lazy" referrerpolicy="no-referrer">
+          <figcaption class="px-4 py-3 font-['Lato',sans-serif] text-sm font-semibold text-[#030c10]">Toilet Replacement &amp; Bathroom Setup</figcaption>
+        </figure>
+        <figure class="bg-white border border-slate-200 rounded overflow-hidden shadow-sm">
+          <img src="/images/sump-pump-installation.jpg" alt="Basement sump pump system with PVC discharge and check valve" class="w-full h-56 object-cover" loading="lazy" referrerpolicy="no-referrer">
+          <figcaption class="px-4 py-3 font-['Lato',sans-serif] text-sm font-semibold text-[#030c10]">Basement Sump Pump Installation &amp; Testing</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <%- include('partials/testimonials', {
+    heading: 'Trusted by Homeowners Across Edmonton',
+    subheading: 'Our reputation is built one careful job at a time. Read real feedback from Edmonton customers.'
+  }) %>
+
+  <%- include('partials/cta-section', {
+    ctaHeading: 'Need a Dependable Plumber in Edmonton?',
+    ctaText: 'Do not let a minor leak or slow drain become a costly basement repair. Reach out to Toko Rooter 24/7 to book a service call or request a quote.',
+    ctaButtonText: 'Book Now',
+    ctaImage: '/images/home-tools1.jpg',
+    ctaImageAlt: 'Copper piping, brass valves, and pipe wrenches ready for Edmonton dispatch'
+  }) %>
+</main>
+
+<%- include('partials/footer', { footerTinted: false }) %>
+<%- include('partials/chatbot') %>
+</body>
+</html>

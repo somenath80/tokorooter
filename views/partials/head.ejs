@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MVGMZQ9N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="hu__2ZjMipQqfokyhNRrC6Pea61c40_Yhz5z5d5iRWw" />
+  <title><%= seo.title %></title>
+  <meta name="description" content="<%= seo.description %>">
+  <% if (seo.keywords) { %>
+    <meta name="keywords" content="<%= seo.keywords %>">
+  <% } %>
+  <meta name="robots" content="<%= seo.noindex ? 'noindex, nofollow' : 'index, follow' %>">
+  <% if (!seo.noindex && seo.canonicalUrl) { %>
+    <link rel="canonical" href="<%= seo.canonicalUrl %>">
+  <% } %>
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:type" content="<%= seo.ogType || 'website' %>">
+  <meta property="og:site_name" content="<%= businessInfo.name %>">
+  <meta property="og:title" content="<%= seo.title %>">
+  <meta property="og:description" content="<%= seo.description %>">
+  <% if (seo.canonicalUrl) { %>
+    <meta property="og:url" content="<%= seo.canonicalUrl %>">
+  <% } %>
+  <% if (seo.ogImage) { %>
+    <meta property="og:image" content="<%= seo.ogImage %>">
+  <% } %>
+
+  <!-- Twitter / X Meta -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= seo.title %>">
+  <meta name="twitter:description" content="<%= seo.description %>">
+  <% if (seo.ogImage) { %>
+    <meta name="twitter:image" content="<%= seo.ogImage %>">
+  <% } %>
+
+  <!-- Geo Meta for Edmonton Local SEO -->
+  <meta name="geo.region" content="CA-AB">
+  <meta name="geo.placename" content="Edmonton, Alberta">
+
+  <link rel="icon" type="image/jpeg" href="<%= businessInfo.favicon %>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Raleway:wght@600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Raleway:wght@600;700;800;900&display=swap"></noscript>
+  <link rel="stylesheet" href="<%= typeof assetUrls !== 'undefined' ? assetUrls.appCss : '/css/app.min.css' %>">
+  <script>(function(){if(typeof window==="undefined")return;window.addEventListener("error",function(e){if(e&&typeof e.message==="string"&&(e.message.indexOf("ResizeObserver loop completed with undelivered notifications")!==-1||e.message.indexOf("ResizeObserver loop limit exceeded")!==-1)){e.stopImmediatePropagation();e.preventDefault();}},true);var N=window.ResizeObserver;if(typeof N==="function"){window.ResizeObserver=function(c){var r=0,o=new N(function(e,ob){if(r)cancelAnimationFrame(r);r=requestAnimationFrame(function(){r=0;c(e,ob);});});return{observe:function(t,p){return o.observe(t,p);},unobserve:function(t){return o.unobserve(t);},disconnect:function(){if(r){cancelAnimationFrame(r);r=0;}return o.disconnect();}};};window.ResizeObserver.prototype=N.prototype;}})();</script>
+  <script src="<%= typeof assetUrls !== 'undefined' ? assetUrls.mainJs : '/js/main.js' %>" defer></script>
+
+  <% if (!seo.noindex && seo.schemas && seo.schemas.length > 0) { %>
+    <% seo.schemas.forEach(function(schemaObj) { %>
+      <script type="application/ld+json"><%- JSON.stringify(schemaObj) %></script>
+    <% }); %>
+  <% } %>
+</head>
+<body class="bg-white text-[#595959]">

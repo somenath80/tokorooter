@@ -1,0 +1,44 @@
+<section class="py-12 sm:py-24 lg:py-28 bg-[#F8F9FA]">
+  <div class="max-w-[1140px] mx-auto px-4 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12 lg:mb-14">
+      <p class="eyebrow-label mb-3">WHAT OUR CUSTOMERS SAY</p>
+      <h2 class="section-h2-lg mb-4">
+        <%= typeof heading !== 'undefined' && heading ? heading : 'Trusted by Edmonton Homeowners' %>
+      </h2>
+      <p class="section-para">
+        <%= typeof subheading !== 'undefined' && subheading ? subheading : 'Do not just take our word for it. See what your neighbours in Edmonton, St. Albert & Sherwood Park are saying about working with Toko Rooter.' %>
+      </p>
+    </div>
+
+    <div id="elfsight-reviews-container" class="w-full overflow-x-hidden">
+      <!-- Elfsight Google Reviews | Untitled Google Reviews -->
+      <div class="elfsight-app-11667e70-50de-4634-8f55-c5fe67baaa74" data-elfsight-app-lazy></div>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById("elfsight-reviews-container");
+        if (!el) return;
+        var loaded = false;
+        function loadElfsight() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement("script");
+          s.src = "https://elfsightcdn.com/platform.js";
+          s.async = true;
+          document.head.appendChild(s);
+        }
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            if (entries.some(function (e) { return e.isIntersecting; })) {
+              io.disconnect();
+              loadElfsight();
+            }
+          }, { rootMargin: "400px 0px" });
+          io.observe(el);
+        } else {
+          window.addEventListener("load", loadElfsight, { once: true });
+        }
+      })();
+    </script>
+  </div>
+</section>
